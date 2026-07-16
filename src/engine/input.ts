@@ -1,5 +1,5 @@
 import type { Vector2 } from './types'
-import type { KeyboardKey, MouseButton } from './keys'
+import type { GamepadAxis, GamepadButton, KeyboardKey, MouseButton } from './keys'
 
 const keysDown = new Set<string>()
 const keysPressed = new Set<string>()
@@ -90,6 +90,57 @@ export function endInputFrame(): void {
   mouseButtonsPressed.clear()
   mouseButtonsReleased.clear()
   mouseWheelMove = 0
+  snapshotGamepadButtons()
+}
+
+// The Gamepad Web API has no press/release events, so button/axis state must be
+// polled from navigator.getGamepads() each frame. Edge detection (Pressed/Released)
+// diffs the live state against a snapshot taken at the end of the previous frame.
+let gamepadButtonsPrevDown: boolean[][] = []
+
+function getGamepad(gamepadIndex: number): Gamepad | null {
+  if (typeof navigator === 'undefined' || !navigator.getGamepads) return null
+  return navigator.getGamepads()[gamepadIndex] ?? null
+}
+
+function snapshotGamepadButtons(): void {
+  const pads = typeof navigator !== 'undefined' && navigator.getGamepads ? navigator.getGamepads() : []
+  gamepadButtonsPrevDown = Array.from(pads, (pad) => (pad ? pad.buttons.map((b) => b.pressed) : []))
+}
+
+export function IsGamepadAvailable(gamepadIndex: number): boolean {
+  return getGamepad(gamepadIndex) !== null
+}
+
+export function GetGamepadName(gamepadIndex: number): string {
+  return getGamepad(gamepadIndex)?.id ?? ''
+}
+
+export function IsGamepadButtonDown(gamepadIndex: number, button: GamepadButton): boolean {
+  return getGamepad(gamepadIndex)?.buttons[button]?.pressed ?? false
+}
+
+export function IsGamepadButtonUp(gamepadIndex: number, button: GamepadButton): boolean {
+  return !IsGamepadButtonDown(gamepadIndex, button)
+}
+
+export function IsGamepadButtonPressed(gamepadIndex: number, button: GamepadButton): boolean {
+  const wasDown = gamepadButtonsPrevDown[gamepadIndex]?.[button] ?? false
+  return IsGamepadButtonDown(gamepadIndex, button) && !wasDown
+}
+
+export function IsGamepadButtonReleased(gamepadIndex: number, button: GamepadButton): boolean {
+  const wasDown = gamepadButtonsPrevDown[gamepadIndex]?.[button] ?? false
+  return !IsGamepadButtonDown(gamepadIndex, button) && wasDown
+}
+
+/** Returns the raw [-1, 1] value of a gamepad axis (no deadzone applied). */
+export function GetGamepadAxisMovement(gamepadIndex: number, axis: GamepadAxis): number {
+  return getGamepad(gamepadIndex)?.axes[axis] ?? 0
+}
+
+export function GetGamepadAxisCount(gamepadIndex: number): number {
+  return getGamepad(gamepadIndex)?.axes.length ?? 0
 }
 
 export function IsKeyDown(key: KeyboardKey): boolean {

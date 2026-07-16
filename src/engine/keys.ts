@@ -68,3 +68,37 @@ export const MouseButton = {
 } as const
 
 export type MouseButton = (typeof MouseButton)[keyof typeof MouseButton]
+
+// Indices into the browser's standard Gamepad Mapping (https://w3c.github.io/gamepad/#remapping),
+// named after raylib's GamepadButton enum for the common "standard" controller layout.
+export const GamepadButton = {
+  GAMEPAD_BUTTON_RIGHT_FACE_DOWN: 0, // A / Cross
+  GAMEPAD_BUTTON_RIGHT_FACE_RIGHT: 1, // B / Circle
+  GAMEPAD_BUTTON_RIGHT_FACE_LEFT: 2, // X / Square
+  GAMEPAD_BUTTON_RIGHT_FACE_UP: 3, // Y / Triangle
+  GAMEPAD_BUTTON_LEFT_TRIGGER_1: 4, // L1 / LB
+  GAMEPAD_BUTTON_RIGHT_TRIGGER_1: 5, // R1 / RB
+  GAMEPAD_BUTTON_LEFT_TRIGGER_2: 6, // L2 / LT
+  GAMEPAD_BUTTON_RIGHT_TRIGGER_2: 7, // R2 / RT
+  GAMEPAD_BUTTON_MIDDLE_LEFT: 8, // Select / Back
+  GAMEPAD_BUTTON_MIDDLE_RIGHT: 9, // Start
+  GAMEPAD_BUTTON_LEFT_THUMB: 10,
+  GAMEPAD_BUTTON_RIGHT_THUMB: 11,
+  GAMEPAD_BUTTON_LEFT_FACE_UP: 12, // D-pad up
+  GAMEPAD_BUTTON_LEFT_FACE_DOWN: 13, // D-pad down
+  GAMEPAD_BUTTON_LEFT_FACE_LEFT: 14, // D-pad left
+  GAMEPAD_BUTTON_LEFT_FACE_RIGHT: 15, // D-pad right
+  GAMEPAD_BUTTON_MIDDLE: 16, // Home / Guide
+} as const
+
+export type GamepadButton = (typeof GamepadButton)[keyof typeof GamepadButton]
+
+// Indices into Gamepad.axes for a standard-mapped controller.
+export const GamepadAxis = {
+  GAMEPAD_AXIS_LEFT_X: 0,
+  GAMEPAD_AXIS_LEFT_Y: 1,
+  GAMEPAD_AXIS_RIGHT_X: 2,
+  GAMEPAD_AXIS_RIGHT_Y: 3,
+} as const
+
+export type GamepadAxis = (typeof GamepadAxis)[keyof typeof GamepadAxis]

@@ -84,6 +84,43 @@ export function DrawTriangle(v1: Vector2, v2: Vector2, v3: Vector2, color: Color
   ctx.fill()
 }
 
+export function DrawEllipse(centerX: number, centerY: number, radiusH: number, radiusV: number, color: Color): void {
+  const ctx = getDrawingContext()
+  ctx.fillStyle = colorToCss(color)
+  ctx.beginPath()
+  ctx.ellipse(centerX, centerY, radiusH, radiusV, 0, 0, Math.PI * 2)
+  ctx.fill()
+}
+
+export function DrawEllipseLines(centerX: number, centerY: number, radiusH: number, radiusV: number, color: Color): void {
+  const ctx = getDrawingContext()
+  ctx.strokeStyle = colorToCss(color)
+  ctx.lineWidth = 1
+  ctx.beginPath()
+  ctx.ellipse(centerX, centerY, radiusH, radiusV, 0, 0, Math.PI * 2)
+  ctx.stroke()
+}
+
+/** Draws an annulus between innerRadius and outerRadius, from startAngle to endAngle (degrees). */
+export function DrawRing(
+  center: Vector2,
+  innerRadius: number,
+  outerRadius: number,
+  startAngleDeg: number,
+  endAngleDeg: number,
+  color: Color,
+): void {
+  const ctx = getDrawingContext()
+  const start = (startAngleDeg * Math.PI) / 180
+  const end = (endAngleDeg * Math.PI) / 180
+  ctx.fillStyle = colorToCss(color)
+  ctx.beginPath()
+  ctx.arc(center.x, center.y, outerRadius, start, end)
+  ctx.arc(center.x, center.y, innerRadius, end, start, true)
+  ctx.closePath()
+  ctx.fill()
+}
+
 export function DrawPoly(center: Vector2, sides: number, radius: number, rotationDeg: number, color: Color): void {
   const ctx = getDrawingContext()
   const rotation = (rotationDeg * Math.PI) / 180
@@ -137,4 +174,18 @@ export function CheckCollisionCircles(center1: Vector2, radius1: number, center2
 
 export function CheckCollisionPointRec(point: Vector2, rec: Rectangle): boolean {
   return point.x >= rec.x && point.x <= rec.x + rec.width && point.y >= rec.y && point.y <= rec.y + rec.height
+}
+
+export function CheckCollisionPointCircle(point: Vector2, center: Vector2, radius: number): boolean {
+  const dx = point.x - center.x
+  const dy = point.y - center.y
+  return dx * dx + dy * dy <= radius * radius
+}
+
+export function CheckCollisionCircleRec(center: Vector2, radius: number, rec: Rectangle): boolean {
+  const closestX = Math.max(rec.x, Math.min(center.x, rec.x + rec.width))
+  const closestY = Math.max(rec.y, Math.min(center.y, rec.y + rec.height))
+  const dx = center.x - closestX
+  const dy = center.y - closestY
+  return dx * dx + dy * dy <= radius * radius
 }

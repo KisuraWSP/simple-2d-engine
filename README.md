@@ -24,11 +24,11 @@ Switch between them with the buttons above the canvas.
 | Module | Raylib-style exports |
 | --- | --- |
 | `core.ts` | `InitWindow`, `CloseWindow`, `WindowShouldClose`, `SetTargetFPS`, `GetFPS`, `GetFrameTime`, `GetTime`, `BeginDrawing`/`EndDrawing`, `ClearBackground`, `SetMainLoop`, `GetRandomValue` |
-| `input.ts` | `IsKeyDown`/`IsKeyPressed`/`IsKeyReleased`, `GetMousePosition`, `IsMouseButtonDown`/`Pressed`/`Released`, `GetMouseWheelMove` |
-| `shapes.ts` | `DrawRectangle`, `DrawCircle`, `DrawLine`, `DrawTriangle`, `DrawPoly`, `DrawText`, `DrawFPS`, `CheckCollisionRecs`/`Circles`/`PointRec` |
-| `colors.ts` | raylib's full color palette (`RAYWHITE`, `MAROON`, `SKYBLUE`, ...) plus `Fade` |
-| `keys.ts` | `KeyboardKey` / `MouseButton` enums |
-| `raymath.ts` | `Vector2Add`/`Subtract`/`Scale`/`Normalize`/`Lerp`, `Clamp`, `Lerp` |
+| `input.ts` | `IsKeyDown`/`IsKeyPressed`/`IsKeyReleased`, `GetMousePosition`, `IsMouseButtonDown`/`Pressed`/`Released`, `GetMouseWheelMove`, `IsGamepadAvailable`, `IsGamepadButtonDown`/`Pressed`/`Released`, `GetGamepadAxisMovement` |
+| `shapes.ts` | `DrawRectangle`, `DrawCircle`, `DrawEllipse`, `DrawRing`, `DrawLine`, `DrawTriangle`, `DrawPoly`, `DrawText`, `DrawFPS`, `CheckCollisionRecs`/`Circles`/`CircleRec`/`PointRec`/`PointCircle` |
+| `colors.ts` | raylib's full color palette (`RAYWHITE`, `MAROON`, `SKYBLUE`, ...) plus `Fade`, `ColorAlpha`, `ColorBrightness`, `ColorTint`, `GetColor`/`ColorToInt` |
+| `keys.ts` | `KeyboardKey` / `MouseButton` / `GamepadButton` / `GamepadAxis` enums |
+| `raymath.ts` | `Vector2Add`/`Subtract`/`Scale`/`Normalize`/`Lerp`/`Rotate`/`MoveTowards`/`Reflect`/`Angle`/`Negate`/`Equals`, `Clamp`, `Lerp` |
 | `camera.ts` | `Camera2D`, `BeginMode2D`/`EndMode2D`, `GetWorldToScreen2D`/`GetScreenToWorld2D` |
 | `textures.ts` | `Texture2D`, `LoadTexture`, `IsTextureReady`, `DrawTexture`/`DrawTextureV`/`DrawTextureEx`/`DrawTextureRec`/`DrawTexturePro` |
 | `audio.ts` | `InitAudioDevice`, `LoadSound`, `PlaySound`, `StopSound`, `SetSoundVolume`, `IsSoundPlaying` |

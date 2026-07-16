@@ -44,3 +44,41 @@ export function Fade(color: Color, alpha: number): Color {
 export function ColorAlpha(color: Color, alpha: number): Color {
   return Fade(color, alpha)
 }
+
+/** Adjusts brightness by `factor` in [-1, 1]: negative darkens toward black, positive lightens toward white. */
+export function ColorBrightness(color: Color, factor: number): Color {
+  const clamped = Math.max(-1, Math.min(1, factor))
+  const target = clamped < 0 ? 0 : 255
+  const amount = Math.abs(clamped)
+  return {
+    r: Math.round(color.r + (target - color.r) * amount),
+    g: Math.round(color.g + (target - color.g) * amount),
+    b: Math.round(color.b + (target - color.b) * amount),
+    a: color.a,
+  }
+}
+
+/** Tints `color` by multiplying each channel with `tint`, raylib-style. */
+export function ColorTint(color: Color, tint: Color): Color {
+  return {
+    r: Math.round((color.r * tint.r) / 255),
+    g: Math.round((color.g * tint.g) / 255),
+    b: Math.round((color.b * tint.b) / 255),
+    a: Math.round((color.a * tint.a) / 255),
+  }
+}
+
+/** Equivalent of raylib's GetColor(): unpacks a 0xRRGGBBAA hex value into a Color. */
+export function GetColor(hexValue: number): Color {
+  return {
+    r: (hexValue >>> 24) & 0xff,
+    g: (hexValue >>> 16) & 0xff,
+    b: (hexValue >>> 8) & 0xff,
+    a: hexValue & 0xff,
+  }
+}
+
+/** Equivalent of raylib's ColorToInt(): packs a Color into a 0xRRGGBBAA hex value. */
+export function ColorToInt(color: Color): number {
+  return (((color.r & 0xff) << 24) | ((color.g & 0xff) << 16) | ((color.b & 0xff) << 8) | (color.a & 0xff)) >>> 0
+}
